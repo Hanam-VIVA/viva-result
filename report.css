@@ -1,0 +1,95 @@
+/* 모의면접 결과 화면 (PC 결과 화면 · 휴대폰 결과 보기 공용) */
+.report {
+  --r-orange: #f59a1b;
+  --r-orange-deep: #e57e0c;
+  --r-teal: #14a9a0;
+  --r-teal-deep: #0e8a83;
+  --r-ink: #2a2522;
+  --r-soft: #6b625b;
+  --r-line: #eadfce;
+  color: var(--r-ink);
+  font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.report h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.01em; }
+.report h3 small { font-size: 12.5px; font-weight: 500; color: var(--r-soft); }
+.report h4 { margin: 14px 0 6px; font-size: 14px; color: var(--r-teal-deep); }
+
+.r-hero {
+  display: flex; align-items: center; gap: 22px;
+  padding: 20px; margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff7ea, #eefaf8);
+  border-radius: 20px;
+}
+.r-ring {
+  flex: 0 0 auto; width: 118px; height: 118px; border-radius: 50%;
+  background: conic-gradient(var(--r-orange) var(--deg), #efe5d6 0);
+  display: grid; place-items: center;
+}
+.r-ring > div {
+  width: 90px; height: 90px; border-radius: 50%; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.r-ring b { font-size: 32px; line-height: 1; color: var(--r-orange-deep); }
+.r-ring span { font-size: 13px; color: var(--r-soft); }
+.r-level { margin: 0; font-size: 22px; font-weight: 900; color: var(--r-teal-deep); }
+.r-summary { margin: 4px 0 6px; font-size: 16px; font-weight: 600; }
+.r-meta { margin: 0; font-size: 13px; color: var(--r-soft); }
+.r-note { margin: 4px 0 0; font-size: 12.5px; color: var(--r-soft); }
+
+.r-card { background: #fff; border: 1.5px solid var(--r-line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+.r-card > p { margin: 0; font-size: 15.5px; }
+.r-good { border-color: #bfe8e3; background: #f6fcfb; }
+.r-improve { border-color: #f6d8ad; background: #fffaf2; }
+
+.r-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--r-line); }
+.r-area h4 + .r-item { border-top: 0; }
+.r-item-text { font-size: 14.5px; }
+.r-item-text small { display: block; color: var(--r-soft); font-size: 13px; }
+.r-item-score { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; }
+.r-item-score b { font-size: 12.5px; }
+.r-item-score.s3 b { color: var(--r-teal-deep); }
+.r-item-score.s2 b { color: var(--r-orange-deep); }
+.r-item-score.s1 b { color: #c0504d; }
+.r-item-score.none b { color: var(--r-soft); font-weight: 600; }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #e8dfd2; }
+.s3 .dots i.on { background: var(--r-teal); }
+.s2 .dots i.on { background: var(--r-orange); }
+.s1 .dots i.on { background: #e07a77; }
+
+.r-qa { padding: 12px 0; border-top: 1px solid var(--r-line); }
+.r-qa:first-of-type { border-top: 0; padding-top: 0; }
+.r-qa p { margin: 0 0 6px; font-size: 15px; }
+.r-qa b { display: block; font-size: 12px; color: var(--r-soft); }
+.r-q { font-weight: 800; }
+.r-q span { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 99px; background: var(--r-orange); color: #fff; font-size: 12px; vertical-align: 2px; }
+.r-a { padding: 8px 12px; background: #f4efe7; border-radius: 12px; }
+.r-c { padding: 0 2px; }
+.r-best { padding: 10px 12px; background: #e9f8f6; border-left: 4px solid var(--r-teal); border-radius: 10px; font-weight: 600; }
+.r-best b { color: var(--r-teal-deep); }
+
+.r-teacher { background: #fbf7f0; }
+.r-teacher ul { margin: 8px 0 0; padding-left: 1.2em; }
+.r-teacher li { font-size: 14.5px; }
+.r-help { margin: 18px 0 4px; text-align: center; font-size: 13px; color: var(--r-soft); }
+
+.r-loading { padding: 50px 10px; text-align: center; }
+.r-loading .spin {
+  width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%;
+  border: 5px solid #f1e6d6; border-top-color: var(--r-orange);
+  animation: r-spin 0.9s linear infinite;
+}
+.r-loading p { margin: 0; font-weight: 700; color: var(--r-soft); }
+@keyframes r-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 520px) {
+  .r-hero { flex-direction: column; text-align: center; gap: 12px; }
+  .r-card { padding: 14px; }
+}
+
+@media print {
+  .r-card, .r-hero { break-inside: avoid; }
+  .r-hero { background: #fff; border: 1px solid #999; }
+}

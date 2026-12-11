@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>VIVA! 청춘! 모의면접 결과</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="report.css" />
+  <style>
+    html, body { margin: 0; background: #fbf6ee; }
+    .top {
+      position: sticky; top: 0; z-index: 2;
+      padding: 14px 18px; background: rgba(251, 246, 238, 0.94); backdrop-filter: blur(6px);
+      border-bottom: 1px solid #eadfce;
+      font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+    }
+    .top p { margin: 0; font-size: 12.5px; font-weight: 800; color: #0e8a83; }
+    .top h1 { margin: 2px 0 0; font-size: 20px; color: #2a2522; }
+    .top h1 span { color: #e57e0c; }
+    main { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; }
+    .err { padding: 40px 10px; text-align: center; color: #6b625b; font-family: 'Pretendard Variable', Pretendard, sans-serif; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <p>하남시정신건강복지센터 · 장애인 일자리 취업면접 모의연습</p>
+    <h1><span>VIVA! 청춘!</span> 모의면접 결과</h1>
+  </header>
+  <main>
+    <div class="report" id="report"><div class="r-loading"><div class="spin"></div><p>결과를 불러오는 중이에요…</p></div></div>
+  </main>
+  <script type="module">
+    import { renderReport, decodeReport } from './report.js';
+    const box = document.getElementById('report');
+    const m = location.hash.match(/[#&]r=([A-Za-z0-9_-]+)/);
+    if (!m) {
+      box.innerHTML = '<p class="err">결과 링크가 올바르지 않아요.<br />받은 링크 전체를 다시 눌러 주세요.</p>';
+    } else {
+      decodeReport(m[1])
+        .then((data) => renderReport(box, data))
+        .catch(() => {
+          box.innerHTML = '<p class="err">결과를 열 수 없어요.<br />링크가 잘리지 않았는지 확인하거나 담당 선생님께 다시 받아 주세요.</p>';
+        });
+    }
+  </script>
+</body>
+</html>
