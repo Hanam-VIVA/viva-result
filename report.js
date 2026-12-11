@@ -8,6 +8,13 @@ const esc = (s) =>
 
 const SCORE_LABEL = { 3: '우수', 2: '보통', 1: '노력 필요' };
 
+// AI 평가에서 뺀 항목(담당 선생님이 구두로 설명) - 링크에 없으면 이 목록을 보여 줌
+const DEFAULT_TEACHER_ITEMS = [
+  '면접실 입·퇴실 시 바른 자세와 밝은 인사를 했는가?',
+  '단정한 복장과 깔끔한 용모를 갖추었는가?',
+  '면접관과 적절한 시선(눈맞춤)을 맞추며 대화했는가?',
+];
+
 export function scoreSummary(scores) {
   const rated = scores.filter((s) => [1, 2, 3].includes(s.score));
   const total = rated.reduce((a, s) => a + s.score, 0);
@@ -47,16 +54,18 @@ export function renderReport(el, data) {
     .map(
       (q, i) => `<article class="r-qa">
         <p class="r-q"><span>Q${i + 1}</span>${esc(q.question)}</p>
-        <p class="r-a"><b>내 답변</b>${esc(q.answer)}</p>
+        ${q.answer ? `<p class="r-a"><b>내 답변</b>${esc(q.answer)}</p>` : ''}
         ${q.comment ? `<p class="r-c"><b>한 줄 평가</b>${esc(q.comment)}</p>` : ''}
         ${q.best ? `<p class="r-best"><b>💡 베스트 답변 예시</b>"${esc(q.best)}"</p>` : ''}
       </article>`
     )
     .join('');
 
-  const teacher = (data.teacherItems || []).map((t) => `<li>${esc(t)}</li>`).join('');
+  const teacher = (data.teacherItems || DEFAULT_TEACHER_ITEMS).map((t) => `<li>${esc(t)}</li>`).join('');
+  const qaTitle = data.lite ? '💡 베스트 답변 예시' : '🗣️ 질문별 돌아보기와 베스트 답변';
 
   el.innerHTML = `
+    ${data.lite ? '<p class="r-lite">📱 QR로 받은 <b>요약 결과</b>예요. 내가 한 답변과 전체 결과는 선생님이 카카오톡·문자로 보내 주는 링크에서 볼 수 있어요.</p>' : ''}
     <section class="r-hero">
       <div class="r-ring" style="--deg:${deg}deg"><div><b>${sum.total}</b><span>/ ${sum.max || sum.fullMax}점</span></div></div>
       <div class="r-hero-text">
@@ -81,7 +90,7 @@ export function renderReport(el, data) {
       ${scoreRows}
     </section>
 
-    ${qa ? `<section class="r-card"><h3>🗣️ 질문별 돌아보기와 베스트 답변</h3>${qa}</section>` : ''}
+    ${qa ? `<section class="r-card"><h3>${qaTitle}</h3>${qa}</section>` : ''}
 
     ${teacher ? `<section class="r-card r-teacher">
       <h3>🙋 선생님과 함께 이야기할 항목</h3>

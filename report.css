@@ -70,6 +70,7 @@
 .r-best { padding: 10px 12px; background: #e9f8f6; border-left: 4px solid var(--r-teal); border-radius: 10px; font-weight: 600; }
 .r-best b { color: var(--r-teal-deep); }
 
+.r-lite { margin: 0 0 12px; padding: 10px 14px; background: #fff3df; border: 1.5px solid #f3cf9a; border-radius: 14px; font-size: 14px; }
 .r-teacher { background: #fbf7f0; }
 .r-teacher ul { margin: 8px 0 0; padding-left: 1.2em; }
 .r-teacher li { font-size: 14.5px; }
